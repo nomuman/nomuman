@@ -4,9 +4,15 @@ Flutterで動画の色を変えるプラグインや、筋トレを記録するi
 
 ## アプリと動画処理
 
-- **[lut_transformer](https://github.com/nomuman/lut_transformer)**　色変換表（3D LUT）を動画に適用し、中央を正方形に切り出すFlutterプラグインです。同じ処理を [iOSのCore Image](https://github.com/nomuman/lut_transformer/blob/main/ios/Classes/VideoTransformer.swift) と [AndroidのMedia3](https://github.com/nomuman/lut_transformer/blob/main/android/src/main/kotlin/com/example/lut_transformer/VideoTransformer.kt) で実装しています。
-- **[Re:Body](https://github.com/nomuman/rebody)**　使える時間と疲れ具合から今日の筋トレを選び、終えた運動を記録します。忙しい日には2分のメニューもあります。
-- **[ZooNote](https://github.com/nomuman/zoonote)**　動物園で気づいたことをブラウザに残すノートです。誰かに見せたい記録は、写真を添えて共有できます。
+<p align="center">
+  <a href="https://github.com/nomuman/rebody"><img src="screens/rebody.png" width="29%" alt="Re:Body で10分の筋トレを選ぶ"></a>&nbsp;
+  <a href="https://github.com/nomuman/lut_transformer"><img src="screens/video.png" width="29%" alt="動画の中央に、正方形に切り抜く範囲を表示"></a>&nbsp;
+  <a href="https://github.com/nomuman/zoonote"><img src="screens/zoonote.png" width="29%" alt="ZooNote で動物を選んでメモを残す"></a>
+</p>
+
+- **[Re:Body](https://github.com/nomuman/rebody)**　筋トレに使える時間を、2分・10分・15分以上から選びます。途中でアプリを閉じても、[前回の種目から再開](https://github.com/nomuman/rebody/blob/main/FutureBody/Store/WorkoutStore.swift)できます。
+- **[lut_transformer](https://github.com/nomuman/lut_transformer)**　動画を正方形に切り抜き、色変換表（3D LUT）で色を変えます。[8秒の動画で変換前後を比較](https://github.com/nomuman/lut_transformer/tree/main/example)できます。変換には[iOSのCore Image](https://github.com/nomuman/lut_transformer/blob/main/ios/lut_transformer/Sources/lut_transformer/VideoTransformer.swift)と[AndroidのMedia3](https://github.com/nomuman/lut_transformer/blob/main/android/src/main/kotlin/com/example/lut_transformer/VideoTransformer.kt)を使っています。
+- **[ZooNote](https://github.com/nomuman/zoonote)**　動物園で気づいたことを、来園日と動物ごとにブラウザに残します。写真を添えた投稿は、送信前に[リンク限定か全体公開かを確認](https://github.com/nomuman/zoonote/blob/main/app/share-form.tsx)できます。
 
 ## 設計で迷ったときに
 
