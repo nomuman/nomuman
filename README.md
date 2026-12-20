@@ -1,32 +1,21 @@
 # nomuman
 
-モバイルアプリ・Webアプリと、AIを使った開発ツールを作っています。
-日々の行動を支えるアプリ、動画の処理、開発や調査を進めるための仕組みに取り組んでいます。
+Flutterで動画の色を変えるプラグインや、筋トレを記録するiOSアプリを作っています。
 
-## 主なプロジェクト
+## アプリと動画処理
 
-アプリの実装、ネイティブ処理との連携、AIエージェント向けのツールを公開しています。各リポジトリのREADMEに、実装している機能と未確認の範囲を記載しています。
+- **[lut_transformer](https://github.com/nomuman/lut_transformer)**　色変換表（3D LUT）を動画に適用し、中央を正方形に切り出すFlutterプラグインです。同じ処理を [iOSのCore Image](https://github.com/nomuman/lut_transformer/blob/main/ios/Classes/VideoTransformer.swift) と [AndroidのMedia3](https://github.com/nomuman/lut_transformer/blob/main/android/src/main/kotlin/com/example/lut_transformer/VideoTransformer.kt) で実装しています。
+- **[Re:Body](https://github.com/nomuman/rebody)**　使える時間と疲れ具合から今日の筋トレを選び、終えた運動を記録します。忙しい日には2分のメニューもあります。
+- **[ZooNote](https://github.com/nomuman/zoonote)**　動物園で気づいたことをブラウザに残すノートです。誰かに見せたい記録は、写真を添えて共有できます。
 
-| プロジェクト | 内容 | 主な技術・取り組み |
-|---|---|---|
-| [Re:Body](https://github.com/nomuman/rebody) | 短い筋トレを始め、運動を記録するiOSアプリ | SwiftUI、Firebase同期、端末内AIコーチ |
-| [lut_transformer](https://github.com/nomuman/lut_transformer) | 動画に3D LUTの色変換を適用するFlutterプラグイン | Dart・Kotlin・Swift、Media3、AVFoundation・Core Image |
-| [ZooNote](https://github.com/nomuman/zoonote) | 動物園の訪問を記録し、写真とノートを共有するWebアプリ | React・TypeScript、認証、Cloudflare D1・R2 |
-| [codex-dsh-skill](https://github.com/nomuman/codex-dsh-skill) | CodexからDeepSeek Harnessへ開発作業を委任するスキルと実行プログラム | Node.js、終了判定、差分とテストを確認する手順 |
-| [qa-grilling](https://github.com/nomuman/qa-grilling) | 実装前の仕様・設計をレビューするAIスキル | リスク分析、受け入れ条件、評価シナリオと検証記録 |
-| [imozuru-codex](https://github.com/nomuman/imozuru-codex) | 原文までたどる調査スキルのCodex向けフォーク | Python、資料の収集、引用の照合、レポート・ダッシュボード |
+## 設計で迷ったときに
 
-imozuru-codexは [MaryCache/imozuru](https://github.com/MaryCache/imozuru) を移植したものです。元の調査手順とスクリプトを引き継ぎ、Codex向けの導入・呼び出し・自動保存の仕組みを整えています。
+[**動画の送信中に通信が切れたら、送り直しても投稿は1件のままか。**](https://github.com/nomuman/qa-grilling/blob/main/examples/video-upload-review.md)
 
-## 開発で重視していること
+[qa-grilling](https://github.com/nomuman/qa-grilling) では、短い仕様から処理の流れを描き、再試行や中断の前後で何を確かめるかを決めます。
 
-- 誰が何に使うかを決め、仕様と画面を具体的にすること
-- 外部サービス、端末内の処理、保存するデータの役割を分けること
-- AIに依頼した作業も、実際の変更差分と必要なテストで確かめること
-- 実装済み・検証済み・未確認を分けて記録すること
+[**5分経ったら、読み終わっていないページも既読にしていいか。**](https://github.com/nomuman/shisaku/blob/main/examples/reading/out/report.md)
 
-## 使用している技術
+[shisaku](https://github.com/nomuman/shisaku) で読書アプリを検討した例です。5分の区切りは残し、読了の操作を読者に任せる案を出しました。
 
-モバイルはSwift / SwiftUI、Flutter / Dart、Kotlin。WebはReact / TypeScript、データ保存や連携にはFirebaseとCloudflareを使っています。AI向けの開発ツールではNode.jsとPythonを使用しています。
-
-公開コードは [Repositories](https://github.com/nomuman?tab=repositories) にまとめています。
+実装の一部を別のツールに任せるときは、[codex-dsh-skill](https://github.com/nomuman/codex-dsh-skill) でCodexからDeepSeek Harnessに作業を渡し、実行前後のGitの状態と差分を確認できます。
