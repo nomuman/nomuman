@@ -2,6 +2,11 @@
 
 Flutterで動画の色を変えるプラグインや、筋トレを記録するiOSアプリを作っています。
 
+## ブラウザで試す
+
+- **[まいにち真言](https://nomuman.github.io/daily-shingon/app/)**　朝に「返事の前に一呼吸おく」などの行いを一つ選び、夜に振り返ります。ゲストの記録はブラウザに残ります。
+- **[SSR Lab](https://nomuman.github.io/ssr-lab/demo.html#price)**　「契約は見送ります」という回答に、なぜ購入意向の評価で5点満点中4.23点がつくのか。判定に使った30の例文と比べられます。
+
 ## アプリと動画処理
 
 <p align="center">
@@ -15,6 +20,10 @@ Flutterで動画の色を変えるプラグインや、筋トレを記録するi
 - **[ZooNote](https://github.com/nomuman/zoonote)**　動物園で気づいたことを、来園日と動物ごとにブラウザに残します。写真を添えた投稿は、送信前に[リンク限定か全体公開かを確認](https://github.com/nomuman/zoonote/blob/main/app/share-form.tsx)できます。
 
 ## 設計で迷ったときに
+
+[**同じ会議室に、30分だけ重なる予約の申し込みが届いたら？**](https://github.com/nomuman/design-dojo/blob/main/src/content/exercises/01-simple-reservation.mdx)
+
+[設計道場](https://github.com/nomuman/design-dojo) で、2人が同時に申し込んだときにどこで重複を防ぐかを考えます。設計例ではPostgreSQLの排他制約を使います。
 
 [**動画の送信中に通信が切れたら、送り直しても投稿は1件のままか。**](https://github.com/nomuman/qa-grilling/blob/main/examples/video-upload-review.md)
 
