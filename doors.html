@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Two doors · ふたつの入口</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f2e8;color:#23342e;font:17px/1.55 system-ui,sans-serif;margin:0}
+main{margin:3vh auto;padding:0 5vw 2em;max-width:840px}
+header,footer,.total{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+header{border-bottom:2px solid;font:700 14px monospace;letter-spacing:.1em;padding-bottom:1em}
+h1{font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.22;letter-spacing:-.03em}
+button{border:1px solid currentColor;font:inherit;cursor:pointer;color:inherit;min-height:44px;padding:.4em .75em;border-radius:.4em;background:transparent}
+button:focus-visible{outline:3px solid #275ebe;outline-offset:3px}
+#groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.4vw,12px);margin:1.2em 0 .5em}
+#groups button{padding:8px 2px;font-weight:700;font-size:clamp(13px,2.7vw,17px);background:#fffdf8;color:#883613;border-bottom-width:5px}
+#groups button[data-front=true]{background:#164b43;color:white;border-color:#164b43}
+.dots{margin:.6rem auto;width:80%;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid currentColor}
+.buy{background:currentColor}
+small,#count{font-size:.88rem}#count{margin:.6em 0}
+.total{padding:.65em 0;border-block:1px dashed}
+strong{font:700 clamp(32px,7vw,52px) monospace}
+#outcome{font-weight:650}summary{cursor:pointer;padding-block:1em}
+footer,details{margin-top:1rem}footer button{font-size:.95rem}
+</style>
+</head>
+<body><main>
+<header>TWO DOORS / 100<button id="lang">日本語</button></header>
+<h1 data-en="Both doors got better. Did the shop?" data-ja="どちらの入口も、購入率が上がった。店全体では？"></h1>
+<p data-en="Last week 17 of 100 visitors bought something. Now the front door converts 5 in 20, up from 4. The back converts 2, up from 1." data-ja="先週買ったのは100人のうち17人。20人あたりの購入者は、表口で4人から5人に、裏口で1人から2人に増えました。"></p>
+<p id="hint" data-en="Switch the door for one group of 20. How many groups must move to beat 17?" data-ja="20人ずつ、入る扉を替えてみてください。何組動かすと17人を超えるでしょう？"></p>
+<div id="groups" role="group" aria-labelledby="hint"></div>
+<small data-ja="● 買った人　○ 買わなかった人" data-en="● Bought　○ Did not buy"></small>
+<section role="status" aria-atomic="true">
+<p id="count"></p>
+<div class="total"><strong id="sum"></strong><span id="outcome"></span></div>
+</section>
+<footer><button id="same" data-ja="先週の人の流れに戻す" data-en="Use last week’s traffic"></button><button id="reset" data-ja="今週に戻す" data-en="Reset to this week"></button></footer>
+<details><summary data-ja="なぜ逆転する？" data-en="Why does the result flip?"></summary>
+<p data-ja="先週は表口が4組、裏口が1組で、4×4＋1＝17人。今週はその逆で、5＋2×4＝13人。今週の購入率で表口を1組増やすたび、合計は3人ずつ増えます。架空の店で、入口ごとの率を固定した計算です。実際に人を誘導した場合の予測ではありません。" data-en="Last week, four front groups and one back group gave 4 × 4 + 1 = 17. This week, one front and four back gave 5 + 2 × 4 = 13. Each switch to the front adds three at this week’s rates. This fictional shop holds rates fixed. Real visitors might act differently."></p>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let ja=navigator.language.startsWith('ja');
+const groups=Array.from({length:5},(_,i)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.onclick=()=>{setDoor(i,!isFront(button));total()};
+  $('groups').append(button);
+  return button;
+});
+function isFront(button){return button.dataset.front==='true'}
+function setDoor(i,front){
+  const button=groups[i],buyers=front?5:2;
+  button.dataset.front=String(front);
+  button.setAttribute('aria-label',ja
+    ?`${i+1}組目、${front?'表口':'裏口'}で${buyers}人購入。次は${front?'裏口':'表口'}へ`
+    :`Group ${i+1}, ${front?'Front':'Back'}, ${buyers} buyers. Switch to ${front?'back':'front'}.`);
+  button.textContent=ja?(front?'表口':'裏口'):(front?'Front':'Back');
+  const dots=document.createElement('span');
+  dots.className='dots';dots.setAttribute('aria-hidden','true');
+  for(let j=0;j<20;j++){
+    const dot=document.createElement('i');
+    if(j<buyers)dot.className='buy';
+    dots.append(dot);
+  }
+  button.append(dots, String(buyers));
+}
+function total(){
+  const front=groups.filter(isFront).length,back=5-front;
+  const count=front*5+back*2;
+  $('count').textContent=ja?`表口 ${front*20}人　裏口 ${back*20}人`:`Front ${front*20} visitors · Back ${back*20} visitors`;
+  $('sum').textContent=count+' / 100';
+  $('outcome').textContent=ja?`先週より${Math.abs(count-17)}人${count>17?'多い':'少ない'}`:
+    `${Math.abs(count-17)} ${count>17?'more':'fewer'} buyers than last week`;
+}
+function preset(n){groups.forEach((_,i)=>setDoor(i,i<n));total()}
+function translate(){
+  document.documentElement.lang=ja?'ja':'en';
+  for(const el of document.querySelectorAll('[data-en]'))el.textContent=el.dataset[ja?'ja':'en'];
+  $('lang').textContent=ja?'English':'日本語';
+  groups.forEach((b,i)=>setDoor(i,isFront(b)));
+  total();
+}
+$('lang').onclick=()=>{ja=!ja;translate()};
+$('same').onclick=()=>preset(4);
+$('reset').onclick=()=>preset(1);
+preset(1);translate();
+</script>
+</body></html>
