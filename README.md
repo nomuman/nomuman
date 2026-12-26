@@ -15,13 +15,24 @@
 
 Each entrance gained five percentage points. More people used the entrance with the lower rate. With last week's split, the new rates would give 22 buyers.
 
-[自分のCSVで試す · Check your own traffic mix](https://github.com/nomuman/seo-agent-team)
+[同じ数字で試す · Run the same test](https://github.com/nomuman/seo-agent-team)　リポジトリ直下で実行 · From the repo root
+
+```sh
+python3 scripts/ctr_mix.py <<'CSV'
+segment,old_clicks,old_impressions,new_clicks,new_impressions
+front,16,80,5,20
+back,1,20,8,80
+CSV
+```
+
+来店を表示、購入をクリックとして比べます。ほかの組み合わせではどうでしょう。
 
 </details>
 
 小さな実験を作っています。ひとつ条件を変えると、見えていたものが変わる。
 
-[基準の一文を抜くだけで、二人の順位が逆転する？ · Try the flip](https://nomuman.github.io/ssr-lab/demo.html#flip)　／　[名前を隠して思い出す · Recall a term](https://nomuman.github.io/daily-shingon/app/)
+- [基準の一文を抜くだけで、二人の順位が逆転する？ · Try the flip](https://nomuman.github.io/ssr-lab/demo.html#flip)　分布の偏り T を10から1に変えて、もう一度。Try the same example with T set to 1 instead of 10.
+- [名前を隠して思い出す · Recall a term](https://nomuman.github.io/daily-shingon/app/)　学ぶ → 用語集 · Learn → Glossary → Recall a term from its meaning
 
 ### 一枚持って帰る · Take one home
 
@@ -37,6 +48,12 @@ Save a file on the left and open it in a browser. No account or server needed.
 | [本屋で六日働く · Six shifts at a bookshop](https://github.com/nomuman/imperfection-and-taste/raw/refs/heads/main/experiments/second-shift.html) | [好みと作業の差](https://github.com/nomuman/imperfection-and-taste) |
 | [列車か海か、一色だけ · Keep one colour](https://github.com/nomuman/lut_transformer/raw/refs/heads/main/tools/keep-color.html) | [色の表を作る](https://github.com/nomuman/lut_transformer) |
 | [残したい6秒を選ぶ · Frame six seconds](https://github.com/nomuman/moment-draft/raw/refs/heads/main/seconds.html) | [静止画の比較と動画の編集](https://github.com/nomuman/moment-draft) |
+
+**一つの旅を二人で編集する · Edit a trip together**
+
+[海辺の列車の動画を保存 · Save the train clip](https://github.com/nomuman/auto-excitement/raw/refs/heads/main/static/scene.mp4)。一人目は上の「残したい6秒」で3枚をPNGに。二人目はその画像を「一色だけ」で開く。二人が選んだのは、同じ瞬間の色だろうか。
+
+Save the train clip above. One person picks a moment in **Frame six seconds**. The other opens the PNG under **Try a still** in **Keep one colour**. Which part of the trip did each of you see?
 
 ### 日々の記録 · Small rituals
 

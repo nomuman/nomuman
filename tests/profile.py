@@ -14,6 +14,7 @@ assert sum(Fraction(after * visits, now) for _, visits, after, now in [front, ba
 assert "17 → 13" in text and "22 buyers" in text
 links = [urlparse(url).path for url in re.findall(r"https://github.com/nomuman/[^\s)\"]+", text)]
 assert len({p.split("/")[2] for p in links}) == 21
-pages = [p for p in links if "/raw/" in p]
+pages = [p for p in links if "/raw/" in p and p.endswith(".html")]
+assert sum(p.endswith("static/scene.mp4") for p in links) == 1
 assert len(pages) == 7 and len(set(pages)) == 7
 assert all(re.match(r"^/nomuman/[^/]+/raw/refs/heads/(main|master)/.+\.html$", p) for p in pages)
