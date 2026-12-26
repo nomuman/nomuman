@@ -6,6 +6,8 @@
 | 表口 · Front | 16 / 80 | 5 / 20 |
 | 裏口 · Back | 1 / 20 | 8 / 80 |
 
+[20人ずつ入口を替えてみる · Download Two Doors](https://github.com/nomuman/nomuman/raw/refs/heads/main/doors.html)　保存してブラウザで開けます。Works offline.
+
 <details>
 <summary>先に予想して、レジを開ける · Open the till</summary>
 
@@ -15,17 +17,7 @@
 
 Each entrance gained five percentage points. More people used the entrance with the lower rate. With last week's split, the new rates would give 22 buyers.
 
-[同じ数字で試す · Run the same test](https://github.com/nomuman/seo-agent-team)　リポジトリ直下で実行 · From the repo root
-
-```sh
-python3 scripts/ctr_mix.py <<'CSV'
-segment,old_clicks,old_impressions,new_clicks,new_impressions
-front,16,80,5,20
-back,1,20,8,80
-CSV
-```
-
-来店を表示、購入をクリックとして比べます。ほかの組み合わせではどうでしょう。
+[自分のデータで同じ計算をする · Try your own data](https://github.com/nomuman/seo-agent-team#readme)
 
 </details>
 
