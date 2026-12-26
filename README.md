@@ -32,7 +32,7 @@ CSV
 小さな実験を作っています。ひとつ条件を変えると、見えていたものが変わる。
 
 - [基準の一文を抜くだけで、二人の順位が逆転する？ · Try the flip](https://nomuman.github.io/ssr-lab/demo.html#flip)　分布の偏り T を10から1に変えて、もう一度。Try the same example with T set to 1 instead of 10.
-- [名前を隠して思い出す · Recall a term](https://nomuman.github.io/daily-shingon/app/)　学ぶ → 用語集 · Learn → Glossary → Recall a term from its meaning
+- [名前を隠して思い出す · Recall a term](https://nomuman.github.io/daily-shingon/app/)　用語集 → 説明から用語を思い出す · Glossary → Recall a term from its meaning
 
 ### 一枚持って帰る · Take one home
 
