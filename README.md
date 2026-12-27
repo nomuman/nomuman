@@ -1,3 +1,13 @@
+I build agent skills for Claude Code & Codex, and small apps. Start here:
+
+- [design-urawaza](https://github.com/nomuman/design-urawaza) — the last 10% of design: optical alignment and interaction moves. `npx skills add nomuman/design-urawaza`
+- [non-designer-design](https://github.com/nomuman/non-designer-design) — design procedure and a 120-item checklist for non-designers. `npx skills add nomuman/non-designer-design`
+- [punchline-first](https://github.com/nomuman/punchline-first) — documents that state the decision first. `npx skills add nomuman/punchline-first`
+
+Claude Code / Codex向けのスキルと、小さなアプリを作っています。柴犬が好きです。
+
+---
+
 ### どちらの入口も、購入率が上がった。店全体では？
 **Both doors got better. Did the shop?**
 
